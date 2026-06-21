@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods/ukranian_mod/ModContentInfo.gd" type="Script" id=1]
+[ext_resource path="res://mods/ukranian_mod/translation.uk.translation" type="Translation" id=2]
+
+[resource]
+script = ExtResource( 1 )
+id = "ukranian_mod"
+name = "Ukranian"
+version_code = 1
+version_string = "21.06.26"
+author = "Temonchik"
+save_file_format_tag = ""
+save_file_format_tag_version = 0
+network_protocol_tag = ""
+disable_network_multiplayer = false
+modified_files = [  ]
+modified_dirs = [  ]
+translations = [ ExtResource( 2 ) ]
