@@ -18,7 +18,7 @@
 
 ## Встановлення мода
 ### Спосіб 1: Через Steam Workshop
-TODO: розібратися з цим
+[Посилання на мод в стімі](https://steamcommunity.com/sharedfiles/filedetails/?id=3750947342)
 ### Спосіб 2: Через LBK Launcher
 TODO: розібратися з цим
 ### Спосіб 3: Через GitHub (ручний спосіб)
@@ -52,16 +52,19 @@ TODO: розібратися з цим
 2. Відкрийте папку з грою *(Знаходите її в папці, де її скачали)*
 
 3. В папці «Cassette Beasts» створіть папку «mods» (якщо її ще немає).
+   
 ![Скріншот з Steam](screenshots/screenshot_explorer_epic.png)
 
 4. Розпакуйте файл «ukranian_mod_vXX.XX.XX.pck» в папку «mods».
-
+   
 ![Скріншот з модом в папці](screenshots/screenshot_mod_epic.png)
 
 5. Перед запуском гри, зайдіть в Epic Games Launcher та натисніть на 3 цятки й виберіть опцію «Керувати».
+
 ![Скріншот з опціями](screenshots/screenshot_epic1.png)
 
 6. В параметрах запуску впишить **-load-mods**.
+   
 ![Скріншот з опціями Epic Games](screenshots/screenshot_epic2.png)
 
 7. **Насолоджуйтесь українським перекладом!!!**
