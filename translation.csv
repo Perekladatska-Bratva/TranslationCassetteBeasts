@@ -4582,7 +4582,7 @@ KAYLEIGH_ARCHANGEL_REACTION1_2,"Від нього те саме жахливе �
 KAYLEIGH_ARCHANGEL_REACTION2,"Ще один Архангел… Дивитися на нього так само [shake rate=30 level=10]боляче[/shake], як і на інших…"
 KAYLEIGH_ARCHANGEL_REACTION3,"[shake rate=30 level=10]Архангел[/shake]! Будь насторожі, {player}!"
 KAYLEIGH_NAME,Кейлі
-KAYLEIGH_PLATFORM_REACTION1_1,"Тиск тут просто [shake rate=30 level=10]нестерпний[/shake… таке саме відчуття було, коли вперше з'явилася Морґанте…"
+KAYLEIGH_PLATFORM_REACTION1_1,"Тиск тут просто [shake rate=30 level=10]нестерпний[/shake]… таке саме відчуття було, коли вперше з'явилася Морґанте…"
 KAYLEIGH_PLATFORM_REACTION1_2,"Ніби в повітрі стоїть [shake rate=30 level=10]дуже[/shake] гучний шум, але я його не чую…"
 KAYLEIGH_PLATFORM_REACTION2_1,Знову це відчуття. Наче радіоперешкоди прямо в мозку…
 KAYLEIGH_PLATFORM_REACTION2_2,"Повітря на смак як метал… Голова болить просто від того, що ми тут…"
@@ -9805,7 +9805,7 @@ SUNNY_PART2_VIOLA11,"Гм-м. [pause]Схоже, ця панна ще менше
 SUNNY_PART2_VIOLA20,Вельми неочікувано. [pause]Вельми.
 SUNNY_PART2_VIOLA3,"Мені цікаво! Можливо, це розважить мене?"
 SUNNY_PLATFORM_REACTION1_1,"[wave amp=20 freq=5]Бути тут якось боляче, {player}...[/wave]"
-SUNNY_PLATFORM_REACTION1_2,"[wave amp=20 freq=5]Відчуття, які викликає це місце… {player}, мені це не подобається…[wave]"
+SUNNY_PLATFORM_REACTION1_2,"[wave amp=20 freq=5]Відчуття, які викликає це місце… {player}, мені це не подобається…[/wave]"
 SUNNY_PLATFORM_REACTION2_1,[wave amp=20 freq=5]Знову це відчуття в голові… Агх…[/wave]
 SUNNY_PLATFORM_REACTION2_2,"[wave amp=20 freq=5]Сподіваюся, ми тут не затримаємося…[/wave]"
 SUNNY_PLATFORM_REACTION3_1,"[wave amp=20 freq=5]Не залишаймося тут довше, ніж потрібно, {player}...[/wave]"
