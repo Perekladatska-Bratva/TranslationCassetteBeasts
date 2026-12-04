@@ -1,4 +1,4 @@
-extends Control
+extends Reference
 
 const CassetteMaterials = preload("CassetteMaterials.gd")
 
@@ -36,21 +36,41 @@ const UA_FONTS: Dictionary = {
 	preload("res://ui/fonts/archangel/archangel_100.tres"): _ARCH,
 }
 
+var _orig_fonts: Dictionary = {}
 var cassette_materials = CassetteMaterials.new()
 
 func _init():
-	UserSettings.connect("locale_changed", self, "_change_locale")
-	
+	if not UserSettings.is_connected("locale_changed", self, "_change_locale"):
+		UserSettings.connect("locale_changed", self, "_change_locale")
+
 func _change_locale():
 	var locale = UserSettings.locale
 	if locale == "uk":
-		_change_font()
-	Notifications.get_node("Container/FusionMeterUI/PanelContainer/VBoxContainer/MarginContainer/Label").set("text",TranslationServer.translate("UI_BATTLE_FUSION_METER"))
-	SaveSystem.get_node("OverscanMarginContainer/SavingContainer/Label").set("text", TranslationServer.translate("UI_SAVING"))
+		_apply_ua_fonts()
+	else:
+		_restore_orig_fonts()
+
+	var fusion_label = Notifications.get_node_or_null("Container/FusionMeterUI/PanelContainer/VBoxContainer/MarginContainer/Label")
+	if fusion_label != null:
+		fusion_label.set("text", TranslationServer.translate("UI_BATTLE_FUSION_METER"))
+
+	var saving_label = SaveSystem.get_node_or_null("OverscanMarginContainer/SavingContainer/Label")
+	if saving_label != null:
+		saving_label.set("text", TranslationServer.translate("UI_SAVING"))
+
 	self.cassette_materials.battle_hook()
 	self.cassette_materials.change_cassette_material(locale)
 
-func _change_font():
+func _apply_ua_fonts():
 	for font in UA_FONTS:
+		if not _orig_fonts.has(font):
+			_orig_fonts[font] = font.font_data
 		font.font_data = UA_FONTS[font]
+		font.emit_changed()
+
+func _restore_orig_fonts():
+	if _orig_fonts.empty():
+		return
+	for font in _orig_fonts:
+		font.font_data = _orig_fonts[font]
 		font.emit_changed()

@@ -1,29 +1,32 @@
-extends Control
+extends Reference
 
-const _REGULAR_BOLD: DynamicFontData = preload("fonts/regular.Neu5Land-Bold_ua.ttf")
-const TitleMenu = preload("res://menus/title/TitleMenu.gd")
 const LanguageMenu = preload("res://menus/title/LanguageMenu.gd")
 const UkButton = preload("UkButton.gd")
 const lang = "uk"
 
-func _init():
-	yield (Co.pass(), "completed")
-	SceneManager.connect("scene_change_ending", self, "_on_scene_change_ending")
+func attach():
+	var tree = SceneManager.get_tree()
+	if tree == null:
+		yield(Co.pass(), "completed")
+		tree = SceneManager.get_tree()
+	if tree != null and not tree.is_connected("node_added", self, "_on_node_added"):
+		tree.connect("node_added", self, "_on_node_added")
+	if SceneManager.current_scene is LanguageMenu:
+		call_deferred("_add_button", SceneManager.current_scene)
 
-func _on_scene_change_ending():
-	var hooked_menu = false
-	while SceneManager.current_scene is TitleMenu:
-		if SceneManager.current_scene.menu != null && SceneManager.current_scene.menu is LanguageMenu:
-			yield (Co.pass(), "completed")
-			if !hooked_menu:
-				print("[Language] Adding title hook")
-				hooked_menu = true
-				_add_button(SceneManager.current_scene.menu)
-		else:
-			yield (Co.pass(), "completed")
-			hooked_menu = false
+func _on_node_added(node):
+	if node is LanguageMenu:
+		# Defer so LanguageMenu._ready() initializes menu.buttons first.
+		call_deferred("_add_button", node)
 
 func _add_button(menu):
-	UkButton.new(menu)
+	if not is_instance_valid(menu) or menu.buttons == null:
+		return
+	if not menu.buttons.has_node("Btn_" + lang):
+		UkButton.new(menu)
+		menu.buttons.setup_focus()
 	if UserSettings.locale == lang:
-		menu.buttons.get_node("Btn_" + lang).grab_focus()
+		var btn = menu.buttons.get_node_or_null("Btn_" + lang)
+		if btn != null:
+			menu.buttons.initial_focus = menu.buttons.get_path_to(btn)
+			btn.grab_focus()

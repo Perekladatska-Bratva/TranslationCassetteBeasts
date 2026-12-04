@@ -14,4 +14,3 @@ func _init(menu):
 	self.connect("pressed", menu, "choose_locale", [lang])
 	self.set("custom_fonts/font", ua_font)
 	menu.buttons.add_child(self, true)
-
