@@ -75,14 +75,12 @@ TODO: розібратися з цим
 ---
 
 ## 4. Українізація досягнень (Тільки для Steam)
-Для того, щоб досягнення у Steam відображалися українською мовою, вам потрібно завантажити та помістити спеціальний файл схеми у системну директорію Steam.
+> **Важливо:** після оновлень клієнта Steam (`steamwebhelper`) локальна підміна файлу схеми `UserGameStatsSchema_1321440.bin` більше не працює - клієнт завантажує назви й описи досягнень напряму із серверів Valve. Через це файл схеми не додається до нових релізів.
 
-### 4.1 Встановлення (Windows та Linux)
-1. Завантажте файл `UserGameStatsSchema_1321440.bin` з розділу [Releases](https://github.com/Temonchik01/TranslationCassetteBeasts/releases/latest).
-2. Скопіюйте цей файл та вставте його у відповідну папку Steam залежно від вашої операційної системи:
-   - **Для Windows:** `C:\Program Files (x86)\Steam\appcache\stats` (якщо Steam встановлено на інший диск, шукайте там).
-   - **Для Linux / Steam Deck:** `~/.steam/steam/appcache/stats`
-3. Обов'язково **повністю перезавантажте Steam**, щоб клієнт оновив кеш і зміни набули чинності. Після цього досягнення у бібліотеці відображатимуться українською мовою!
+### 4.1 Старий спосіб (неактуальний для поточного клієнта Steam)
+1. Завантажте файл `UserGameStatsSchema_1321440.bin` з розділу [Releases](https://github.com/Temonchik01/TranslationCassetteBeasts/releases/latest) (попередні релізи).
+2. Скопіюйте файл у папку `appcache/stats` вашого Steam (`C:\Program Files (x86)\Steam\appcache\stats` на Windows або `~/.steam/steam/appcache/stats` на Linux).
+3. Повністю перезавантажте Steam.
 
 ---
 ## Подяка
